@@ -1,32 +1,30 @@
-# Fact or Fiction Classification
+# Fact or Fiction? Classifying news articles with machine learning
 
-**Ibrahim Alhas** · MSc Artificial Intelligence · King’s College London · September 2020  
-Supervised by Josh Murphy · Awarded Distinction (top 10% of cohort)
+Can a model recognise a misleading article from the way it is written? For my MSc in Artificial Intelligence at King’s College London, I built three Python models to explore that question. I trained them on English-language news articles labelled *fake* or *original* and compared where their predictions went wrong.
 
-How well can a neural network distinguish English-language texts labelled *factual* or *fictitious*? For my MSc final-year project, I built three classifiers and compared the mistakes they made on the same news corpus. Two models read words in sequence. The third searched for short patterns of words anywhere in an article.
+**Ibrahim Alhas** · September 2020 · [Browse the Python code](models/) · [Read the dissertation (PDF)](docs/dissertation.pdf)
 
-[Read the dissertation (PDF)](docs/dissertation.pdf) · [Explore the model scripts](models/) · [Set up an experiment](docs/experiment-notes.md)
+## What I built
 
-## The three models
+I tried two ways of reading an article. The first follows the words in sequence, keeping track of what came before. The second scans for short groups of words that might give away the label, wherever they appear in the article.
 
-| Implementation | What the model learns |
+| Model | How it reads the news |
 | --- | --- |
-| [1. Word2Vec + LSTM](models/lstm_word2vec.py) | Word2Vec learns 100-dimensional word vectors from the project corpus. A single long short-term memory (LSTM) layer reads the headline and article using those fixed vectors. |
-| [2. GloVe + stacked LSTM](models/lstm_glove.py) | Two LSTM layers read the headline and article using fixed, 200-dimensional word vectors pretrained on Twitter. |
-| [3. Convolutional neural network](models/cnn.py) | The CNN learns its own word vectors from the article body. Its 128 filters each read five words at a time, and global max pooling keeps the strongest response from each filter. |
+| [Word2Vec + LSTM](models/lstm_word2vec.py) | The model learned which words appeared in similar contexts in the news collection. It used those relationships to read each headline and article in sequence. |
+| [GloVe + stacked LSTM](models/lstm_glove.py) | I started with word relationships learned from tweets. Two layers read the headline and article in sequence, with the second building on patterns found by the first. |
+| [Convolutional neural network (CNN)](models/cnn.py) | I trained filters to look at five words at a time in the article body. Each filter kept its strongest match anywhere in the text. |
 
-## Results
+## What I found
 
-The CNN made two errors among 8,980 examples in its evaluation split. One article labelled *fake* was classified as *original*, and one labelled *original* was classified as *fake*. The two LSTMs made 214 and 35 errors respectively, each on its own split of 11,225 examples.
+**The CNN matched the dataset label for 8,978 of 8,980 articles in its evaluation.** Its two mistakes went in opposite directions. It classified one *fake* article as *original* and one *original* article as *fake*. The other two models made 214 and 35 mistakes respectively, each on its own set of 11,225 articles.
 
-![Confusion matrices for the three models. Rows are dataset labels and columns are predictions. Word2Vec LSTM accuracy was 98.09%, GloVe LSTM 99.69%, and CNN 99.98%.](docs/figures/confusion-matrices.png)
+![Article classification errors for each model. Word2Vec made 214 errors out of 11,225, GloVe made 35 out of 11,225, and the CNN made 2 out of 8,980.](docs/figures/confusion-matrices.png)
 
-The counts come from Chapter 5 of the dissertation (Figures 5.3, 5.7 and 5.11). Each model used its own split, and publishers’ names or writing styles could provide clues to the labels. Whether the models perform as well on articles from new publishers remains an open question. [Evaluation details and counts](docs/experiment-notes.md#evaluation)
+One detail in the data matters here. Some articles open with a dateline such as “Washington (Reuters)”. A model could learn to recognise a publisher’s style and use it as a clue. The scores measure agreement with the labels in this collection. A stronger test would be to see how well the models handle publishers they have never seen. [How the models were evaluated](docs/experiment-notes.md#evaluation)
 
-## A three-minute walkthrough
+## Explore the project
 
-1. **Start with one article.** Table 4.1 (p. 32) shows the headline, opening words, subject and date of a factual example. Its Washington dateline illustrates how a model might recognise a source’s writing style.
-2. **Trace a prediction.** Follow the embedding, convolution and pooling layers in the [CNN script](models/cnn.py), then look at the two off-diagonal cells in Figure 5.11 (p. 48).
-3. **Close with the next experiment.** Section 6.3 (p. 50) proposes testing on an unseen dataset. Holding out whole publishers would help test how well the learned patterns transfer.
+- **Run an experiment.** The [experiment notes](docs/experiment-notes.md) cover the data files, Python libraries and command for each model.
+- **Read the research.** Chapter 4 of the [dissertation](docs/dissertation.pdf) explains the design decisions. Chapter 5 shows the original results and the kinds of mistakes each model made.
 
-Page numbers refer to the printed pages in the [dissertation](docs/dissertation.pdf). The Python code is available under the [MIT licence](LICENSE).
+This MSc project was supervised by Josh Murphy and awarded Distinction (top 10% of cohort). The Python code is available under the [MIT licence](LICENSE).
