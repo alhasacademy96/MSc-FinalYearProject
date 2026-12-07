@@ -22,9 +22,6 @@ I tried two ways of reading an article. The first follows the words in sequence,
 
 One detail in the data matters here. Some articles open with a dateline such as “Washington (Reuters)”. A model could learn to recognise a publisher’s style and use it as a clue. The scores measure agreement with the labels in this collection. A stronger test would be to see how well the models handle publishers they have never seen. [How the models were evaluated](docs/experiment-notes.md#evaluation)
 
-## Explore the project
+---
 
-- **Run an experiment.** The [experiment notes](docs/experiment-notes.md) cover the data files, Python libraries and command for each model.
-- **Read the research.** Chapter 4 of the [dissertation](docs/dissertation.pdf) explains the design decisions. Chapter 5 shows the original results and the kinds of mistakes each model made.
-
-This MSc project was supervised by Josh Murphy and awarded Distinction (top 10% of cohort). The Python code is available under the [MIT licence](LICENSE).
+This MSc project was supervised by Josh Murphy and awarded Distinction (top 10% of cohort). [MIT licence](LICENSE).
