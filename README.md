@@ -1,4 +1,4 @@
-# Fact or Fiction? Classifying news articles with machine learning
+# Fact or Fiction? Classifying news articles with machine learning and natural language processing
 
 Can a model recognise a misleading article from the way it is written? For my MSc in Artificial Intelligence at King’s College London, I built three Python models to explore that question. I trained them on English-language news articles labelled *fake* or *original* and compared where their predictions went wrong.
 
